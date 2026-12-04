@@ -48,12 +48,21 @@ namespace HideHolsteredPolearms
 			}
 		}
 
+		private void OnItemDrop(Agent agent, SpawnedItemEntity spawnedItem)
+		{
+			if (agent.IsMainAgent)
+			{
+				// Update the polearms to hide when the player drops a weapon.
+				UpdatePolearmsToHide();
+			}
+		}
+
 		private void UpdatePolearmsToHide()
 		{
 			Agent mainAgent = Agent.Main;
 
 			// Execute only if the player is wielding a ranged weapon.
-			if (!mainAgent.WieldedWeapon.IsEmpty && mainAgent.WieldedWeapon.CurrentUsageItem.IsRangedWeapon)
+			if (!mainAgent.WieldedWeapon.IsEmpty && mainAgent.WieldedWeapon.GetWeaponComponentDataForUsage(0).IsRangedWeapon)
 			{
 				// Get the polearms to hide.
 				for (EquipmentIndex index = EquipmentIndex.WeaponItemBeginSlot; index < EquipmentIndex.ExtraWeaponSlot; index++)
@@ -104,15 +113,6 @@ namespace HideHolsteredPolearms
 					// Show the holstered polearms.
 					mainAgent.EquipWeaponWithNewEntity(index, ref weapon);
 				}
-			}
-		}
-
-		private void OnItemDrop(Agent agent, SpawnedItemEntity spawnedItem)
-		{
-			if (agent.IsMainAgent)
-			{
-				// Update the polearms to hide when the player drops a weapon.
-				UpdatePolearmsToHide();
 			}
 		}
 	}
